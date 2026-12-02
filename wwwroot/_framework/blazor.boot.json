@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "MDrivenTurnkeyBlazorApp.Client",
   "resources": {
-    "hash": "sha256-tyxCsIe+Y9TV5UCKg425uNG7IIt/CLE/FsqX5M0isOI=",
+    "hash": "sha256-PHF210/9zraesI4BMDv/oWKjm9FbRWfs8SctA8auFrg=",
     "jsModuleNative": {
       "dotnet.native.js": "sha256-9NoXeVUo4WNrEqrjAp/y3Yc8NmDcymQkzMGOIbIpGio="
     },
@@ -18,10 +18,10 @@
     },
     "coreAssembly": {},
     "assembly": {
-      "MDriven.Components.WebAssembly.wasm": "sha256-mlIvmgYvyjnJGblZNInVnyI1ioFITzrzq2PvLJrVdpw=",
-      "MDriven.SharedInterfaces.WebAssembly.wasm": "sha256-o/DgLmwyBVei5zwuD+W0dFXDc4gOqXvK5PHuL2D40dI=",
-      "MDriven.Turnkey.ClientCSharp.wasm": "sha256-zv+hEm42Cp5Kpufq1lC7hl7QMiGAb4KBC/zZEO2st0w=",
-      "MDrivenTurnkeyBlazorApp.Client.wasm": "sha256-EqLXaHeTFq2av6NcV0jdsc+yakxybMWf18RuNjxrr/c=",
+      "MDriven.Components.WebAssembly.wasm": "sha256-JcrLvs+QriuCjKypWiqZAHlw+9BeuP60ZqbcIGgK5cc=",
+      "MDriven.SharedInterfaces.WebAssembly.wasm": "sha256-BecACsfGo/rRSAZqVW6ekOrypu1+lZYnIzSyTjAG4ZI=",
+      "MDriven.Turnkey.ClientCSharp.wasm": "sha256-UFxDIuq0/QExpn+wmrVYL1tQQgfMeozK4OTHW4LVLhM=",
+      "MDrivenTurnkeyBlazorApp.Client.wasm": "sha256-1mG8Z5ws1XFP61RqFd/5rXt66TD0nthP6W4nF6A0I+k=",
       "Microsoft.AspNetCore.Components.Forms.wasm": "sha256-xD8DoL5MhymyBkVCNyuthv5Azs2J8E6DYR0ChPDAhAU=",
       "Microsoft.AspNetCore.Components.QuickGrid.wasm": "sha256-Ggnos3DhT3yM903iM3B9mwm8FTi2AYTIkepsCYbuINg=",
       "Microsoft.AspNetCore.Components.Web.wasm": "sha256-cKQfj17zcK+CHPLK56O76BUNdKow4SNAGsBUStXeM+g=",
