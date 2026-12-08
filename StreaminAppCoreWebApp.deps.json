@@ -82,6 +82,7 @@
           "SkiaSharp.NativeAssets.Linux": "3.119.0",
           "StreamingAppGenericAPIAndControllers.core": "1.0.0",
           "System.Runtime": "4.3.1",
+          "System.Runtime.Serialization.Formatters": "10.0.15",
           "TurnkeyInterfaces.core": "1.0.0",
           "ZXing.Net": "0.16.10",
           "ZXing.Net.Bindings.SkiaSharp": "0.16.21",
@@ -338,7 +339,6 @@
           "System.Runtime.Loader": "10.0.0.0",
           "System.Runtime.Numerics": "10.0.0.0",
           "System.Runtime.Serialization": "4.0.0.0",
-          "System.Runtime.Serialization.Formatters": "8.1.0.0",
           "System.Runtime.Serialization.Json": "10.0.0.0",
           "System.Runtime.Serialization.Primitives": "10.0.0.0",
           "System.Runtime.Serialization.Xml": "10.0.0.0",
@@ -1658,11 +1658,6 @@
           "System.Runtime.Serialization.dll": {}
         }
       },
-      "System.Runtime.Serialization.Formatters/8.1.0.0": {
-        "compile": {
-          "System.Runtime.Serialization.Formatters.dll": {}
-        }
-      },
       "System.Runtime.Serialization.Json/10.0.0.0": {
         "compile": {
           "System.Runtime.Serialization.Json.dll": {}
@@ -2503,6 +2498,11 @@
           "System.Configuration.ConfigurationManager": "8.0.0"
         }
       },
+      "System.Runtime.Serialization.Formatters/10.0.15": {
+        "compile": {
+          "lib/net8.0/System.Runtime.Serialization.Formatters.dll": {}
+        }
+      },
       "System.Security.Cryptography.ProtectedData/8.0.0": {
         "compile": {
           "lib/net8.0/System.Security.Cryptography.ProtectedData.dll": {}
@@ -2838,6 +2838,7 @@
           "SkiaSharp.NativeAssets.Linux": "3.119.0",
           "StreamingAppGenericAPIAndControllers.core": "1.0.0",
           "System.Runtime": "4.3.1",
+          "System.Runtime.Serialization.Formatters": "10.0.15",
           "TurnkeyInterfaces.core": "1.0.0",
           "ZXing.Net": "0.16.10",
           "ZXing.Net.Bindings.SkiaSharp": "0.16.21",
@@ -3094,7 +3095,6 @@
           "System.Runtime.Loader": "10.0.0.0",
           "System.Runtime.Numerics": "10.0.0.0",
           "System.Runtime.Serialization": "4.0.0.0",
-          "System.Runtime.Serialization.Formatters": "8.1.0.0",
           "System.Runtime.Serialization.Json": "10.0.0.0",
           "System.Runtime.Serialization.Primitives": "10.0.0.0",
           "System.Runtime.Serialization.Xml": "10.0.0.0",
@@ -3612,10 +3612,6 @@
           },
           "System.Runtime.Numerics.dll": {
             "assemblyVersion": "10.0.0.0",
-            "fileVersion": "10.0.1526.53008"
-          },
-          "System.Runtime.Serialization.Formatters.dll": {
-            "assemblyVersion": "8.1.0.0",
             "fileVersion": "10.0.1526.53008"
           },
           "System.Runtime.Serialization.Json.dll": {
@@ -5580,6 +5576,15 @@
           }
         }
       },
+      "System.Runtime.Serialization.Formatters/10.0.15": {
+        "runtime": {
+          "lib/net8.0/System.Runtime.Serialization.Formatters.dll": {
+            "assemblyVersion": "10.0.0.0",
+            "fileVersion": "10.0.1526.53008",
+            "localPath": "System.Runtime.Serialization.Formatters.dll"
+          }
+        }
+      },
       "System.Security.Cryptography.ProtectedData/8.0.0": {
         "runtime": {
           "lib/net8.0/System.Security.Cryptography.ProtectedData.dll": {
@@ -6545,6 +6550,13 @@
       "sha512": "sha512-4TmlmvGp4kzZomm7J2HJn6IIx0UUrQyhBDyb5O1XiunZlQImXW+B8b7W/sTPcXhSf9rp5NR5aDtQllwbB5elOQ==",
       "path": "system.runtime.caching/8.0.0",
       "hashPath": "system.runtime.caching.8.0.0.nupkg.sha512"
+    },
+    "System.Runtime.Serialization.Formatters/10.0.15": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-Nx8h0Y4w/xuV9pN1z89lf+6ogsIuBp6hz4oh/7gRDD3HUPzR1QpMFPL8GfjPzGsceuZpSQrpZ0+UObTWygXAAg==",
+      "path": "system.runtime.serialization.formatters/10.0.15",
+      "hashPath": "system.runtime.serialization.formatters.10.0.15.nupkg.sha512"
     },
     "System.Security.Cryptography.ProtectedData/8.0.0": {
       "type": "package",
@@ -7944,11 +7956,6 @@
       "sha512": ""
     },
     "System.Runtime.Serialization/4.0.0.0": {
-      "type": "referenceassembly",
-      "serviceable": false,
-      "sha512": ""
-    },
-    "System.Runtime.Serialization.Formatters/8.1.0.0": {
       "type": "referenceassembly",
       "serviceable": false,
       "sha512": ""
