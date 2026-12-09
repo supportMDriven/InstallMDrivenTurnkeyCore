@@ -128,7 +128,12 @@ export class ViewState {
     return () => this.listeners.delete(listener);
   }
 
-  applyServerCommands(commands: readonly ViewStateServerCommand[]): void {
+  applyServerCommands(commands: readonly ViewStateServerCommand[], replace = false): void {
+    if (replace) {
+      this.objects.clear();
+      this.ensureObject(this.currentRootId);
+      this.serverMessageCursor = 0;
+    }
     // Like Angular, id changes go first so later updates find objects under their new id.
     const ordered = [
       ...commands.filter(command => command.CType === "ServerUpdateCommand_IdChange"),

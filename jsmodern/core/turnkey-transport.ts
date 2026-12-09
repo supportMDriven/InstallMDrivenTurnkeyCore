@@ -72,18 +72,18 @@ export class TurnkeyTransport {
 
   async getViewMeta(viewName: string, signal?: AbortSignal): Promise<string> {
     const query = new URLSearchParams({ view: viewName });
-    const response = await this.request(`../Turnkey/ViewMetaBlazorClient?${query.toString()}`, { signal });
+    const response = await this.request(`../Turnkey/ViewMetaBlazorClient?${query.toString()}`, { signal, cache: "no-store" });
     return response.text();
   }
 
   async getViewGlobalSettings(viewName: string, signal?: AbortSignal): Promise<string> {
     const query = new URLSearchParams({ view: viewName });
-    const response = await this.request(`../Turnkey/ViewMeta?${query.toString()}`, { signal });
+    const response = await this.request(`../Turnkey/ViewMeta?${query.toString()}`, { signal, cache: "no-store" });
     return response.text();
   }
 
   async getGlobalActionsMeta(signal?: AbortSignal): Promise<string> {
-    const response = await this.request("../Turnkey/GlobalActionsMeta2", { signal });
+    const response = await this.request("../Turnkey/GlobalActionsMeta2", { signal, cache: "no-store" });
     return response.text();
   }
 

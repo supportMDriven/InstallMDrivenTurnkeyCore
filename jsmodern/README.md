@@ -182,6 +182,52 @@ clicks outside; that close is reported to Turnkey as accepted. The client also
 connects to the Turnkey SignalR hub and sends edited values back through
 `UpdateMany`.
 
+### Refreshing metadata from the server
+
+Send the SignalR client method `invalidateMetadata` (no arguments) on
+`ClientPushHub` after installing the new definitions, for example
+`Clients.Client(connectionId).SendAsync("invalidateMetadata")`. Target the
+connections belonging to the affected session or application.
+
+The client discards cached view descriptions, reloads the global menu and the
+current view metadata, and refreshes the model stylesheet. It refetches the
+current view's data and actions from `ServerStream` with cursor zero, keeping
+the current VMId and page. Cached views, and a modal's parent view, are
+refreshed when next active. Metadata requests already in flight cannot restore
+an older definition after invalidation.
+
+The server must make the new definitions and current action/data stream
+available before sending the signal. As with other SignalR notifications, a
+disconnected client can miss it. Cursor-zero requests use the server's normal
+stream replay behavior, including its pruning of queued navigation messages.
+
+### Notifying injected editor scripts
+
+The app dispatches a bubbling, composed `turnkey-view-rendered` event after
+rendering a view. Install the listener early (for example with WebView2's
+`AddScriptToExecuteOnDocumentCreatedAsync`):
+
+```js
+document.addEventListener("turnkey-view-rendered", event => {
+  const { viewName, vmId, rootVMClassId, kind, viewElement } = event.detail;
+  // Add editor handles within viewElement; initialization must be idempotent.
+  console.log(viewName, vmId, rootVMClassId, kind, viewElement);
+});
+```
+
+`kind` is `main`, `modal`, or `popup`; `viewElement` is that view's
+`#viewmodelSection` inside the open app shadow root. The event fires for initial
+render, navigation (including cached views), metadata refresh, and later
+changes to the rendered controls. It can fire more than once for the same view,
+so do not add duplicate handles or listeners. A listener attached after the
+event does not receive a replay.
+
+The event means the current Lit app render is complete and the current stream
+batch has been applied; it does not mean all later stream batches, nested
+custom-element renders, images, fonts, or stylesheets have finished. Controls
+may therefore appear or change later. Observe nested shadow roots separately
+if editor handles are needed inside them.
+
 This is the first metadata-driven rendering slice. Runtime custom-component
 loading is available for trusted application extensions. Built-in control
 rendering is being separated incrementally; validation behavior, uploads, and

@@ -121,7 +121,7 @@ interface ViewSessionSnapshot {
   readonly route: ViewRoute;
   readonly viewReady: boolean;
   readonly viewState?: ViewState;
-  readonly viewDescription?: ViewDescription;
+  viewDescription?: ViewDescription;
   readonly appInfo?: AppInfo;
   readonly viewActions: ServerActionCommand[];
   readonly selectedRows: Map<string, string>;
@@ -147,6 +147,17 @@ interface ActiveModal {
   readonly parent: ViewSessionSnapshot;
   readonly modalVMId: string;
   readonly popupPosition?: { readonly x: number; readonly y: number };
+}
+
+interface RenderedViewSnapshot {
+  readonly description: ViewDescription;
+  readonly section: HTMLElement;
+  readonly controls: readonly Element[];
+  readonly componentStatuses: ReadonlyMap<string, RuntimeComponentStatus>;
+}
+
+function isVmValue(value: VmAttributeValue): value is VmValue {
+  return !Array.isArray(value);
 }
 
 function isServerActionCommand(command: ServerUpdateCommand): command is ServerActionCommand {
@@ -441,8 +452,17 @@ class TurnkeyLitApp extends LitElement {
   private readonly cachedViewSessions = new Map<string, CachedViewSessionEntry>();
   private readonly viewDescriptions = new Map<string, ViewDescription>();
   private readonly viewDescriptionRequests = new Map<string, Promise<ViewDescription>>();
+  private metadataVersion = 0;
+  private readonly streamRefreshVersions = new WeakMap<ViewState, number>();
+  private readonly refreshPendingValues = new WeakMap<ViewState, Map<string, {
+    vmClassId: string;
+    attribute: string;
+    value: VmValue;
+  }>>();
   private readonly runtimeComponentRequests = new Map<string, Promise<void>>();
   private readonly runtimeOverrideRequests = new Map<string, Promise<void>>();
+  private readonly renderedViews = new Map<ViewState, RenderedViewSnapshot>();
+  private viewRenderedNotificationPending = false;
   private runtimeOverrideManifestRequest?: Promise<ReadonlySet<string>>;
   private closingModal?: ActiveModal;
   private lastPopupClickPosition = { x: 16, y: 16 };
@@ -507,6 +527,7 @@ class TurnkeyLitApp extends LitElement {
     window.clearTimeout(this.pollTimer);
     window.clearTimeout(this.updateTimer);
     this.stateUnsubscribe?.();
+    this.renderedViews.clear();
     void this.connection?.stop();
   }
 
@@ -564,6 +585,76 @@ class TurnkeyLitApp extends LitElement {
       this.gridResizeObserver.observe(content);
       this.applyGridColumnSpans(content);
     }
+    if (!this.viewRenderedNotificationPending) {
+      this.viewRenderedNotificationPending = true;
+      void this.notifyRenderedViews().catch(error => console.error("Failed to notify rendered views", error));
+    }
+  }
+
+  private async notifyRenderedViews(): Promise<void> {
+    try {
+      while (!await this.updateComplete) {
+        // Wait for updates scheduled by the preceding render.
+      }
+      if (!this.isConnected) {
+        return;
+      }
+      const current = this.viewState;
+      const parent = this.activeModal?.parent;
+      const visibleStates = new Set([current, parent?.viewState]);
+      for (const state of this.renderedViews.keys()) {
+        if (!visibleStates.has(state)) {
+          this.renderedViews.delete(state);
+        }
+      }
+      if (parent?.viewState && parent.viewReady && parent.viewDescription && !parent.appInfo?.LostContext) {
+        this.notifyRenderedView(
+          parent.viewState, parent.viewDescription,
+          this.renderRoot.querySelector<HTMLElement>("main #viewmodelSection"), "main"
+        );
+      }
+      if (current && this.viewReady && this.viewDescription && !this.appInfo?.LostContext
+        && !this.streamRefreshVersions.has(current)) {
+        const kind = this.activeModal ? (this.activeModal.action.IsPopUp ? "popup" : "modal") : "main";
+        const selector = kind === "popup" ? ".popup-panel #viewmodelSection"
+          : kind === "modal" ? "dialog.view-dialog #viewmodelSection" : "main #viewmodelSection";
+        this.notifyRenderedView(current, this.viewDescription, this.renderRoot.querySelector<HTMLElement>(selector), kind);
+      }
+    } finally {
+      this.viewRenderedNotificationPending = false;
+    }
+  }
+
+  private notifyRenderedView(
+    state: ViewState,
+    description: ViewDescription,
+    section: HTMLElement | null,
+    kind: "main" | "modal" | "popup"
+  ): void {
+    if (!section || section.getAttribute("vmname") !== description.name
+      || this.viewDescriptions.get(description.name) !== description) {
+      return;
+    }
+    const controls = [...section.querySelectorAll(".tk-component, .tk-placingcontainer")];
+    const previous = this.renderedViews.get(state);
+    if (previous?.description === description && previous.section === section
+      && previous.componentStatuses === this.runtimeComponentStatuses
+      && previous.controls.length === controls.length
+      && controls.every((control, index) => previous.controls[index] === control)) {
+      return;
+    }
+    this.renderedViews.set(state, { description, section, controls, componentStatuses: this.runtimeComponentStatuses });
+    this.dispatchEvent(new CustomEvent("turnkey-view-rendered", {
+      bubbles: true,
+      composed: true,
+      detail: {
+        viewName: description.name,
+        vmId: state.vmId,
+        rootVMClassId: state.rootId,
+        kind,
+        viewElement: section
+      }
+    }));
   }
 
   // GlobalCenteredPopup is an application-wide switch: set on any loaded view, all popups are centred.
@@ -689,6 +780,13 @@ class TurnkeyLitApp extends LitElement {
       this.stateUnsubscribe = this.viewState?.subscribe(() => this.requestUpdate());
       this.requestUpdate();
       try {
+        if (!this.viewDescription) {
+          const description = await this.getViewDescription(this.route.viewName);
+          if (generation !== this.routeGeneration) {
+            return;
+          }
+          this.viewDescription = description;
+        }
         await this.connectSignalR(generation);
         if (!await this.flushUpdates() || generation !== this.routeGeneration) {
           return;
@@ -758,6 +856,9 @@ class TurnkeyLitApp extends LitElement {
     }
     const session = this.captureViewSession();
     const { stateUnsubscribe: _stateUnsubscribe, activeModal: _activeModal, ...cachedSession } = session;
+    if (cachedSession.viewDescription !== this.viewDescriptions.get(session.route.viewName)) {
+      cachedSession.viewDescription = undefined;
+    }
     this.cachedViewSessions.set(
       this.viewSessionKey(session.route.viewName, session.route.objectId),
       { session: cachedSession, lastUsedAt: Date.now() }
@@ -793,6 +894,7 @@ class TurnkeyLitApp extends LitElement {
       return inFlight;
     }
 
+    const version = this.metadataVersion;
     const request = Promise.all([
       this.transport.getViewMeta(viewName),
       // The Blazor meta endpoint omits <gs> global settings; the classic ViewMeta endpoint (used by AngularJS) carries them.
@@ -807,9 +909,15 @@ class TurnkeyLitApp extends LitElement {
           tags[tv.getAttribute("name") ?? ""] = tv.getAttribute("value") ?? "";
         }
         return { settings, tags };
-      }).catch(() => ({ settings: {} as Record<string, string>, tags: {} as Record<string, string> }))
+      }).catch(error => {
+        console.error("Failed to load Turnkey view settings", error);
+        return { settings: {} as Record<string, string>, tags: {} as Record<string, string> };
+      })
     ])
       .then(([xml, { settings, tags }]) => {
+        if (version !== this.metadataVersion) {
+          return this.getViewDescription(viewName);
+        }
         const parsed = parseViewDescription(xml, viewName);
         const description = {
           ...parsed,
@@ -819,8 +927,16 @@ class TurnkeyLitApp extends LitElement {
         this.viewDescriptions.set(viewName, description);
         return description;
       })
+      .catch(error => {
+        if (version !== this.metadataVersion) {
+          return this.getViewDescription(viewName);
+        }
+        throw error;
+      })
       .finally(() => {
-        this.viewDescriptionRequests.delete(viewName);
+        if (this.viewDescriptionRequests.get(viewName) === request) {
+          this.viewDescriptionRequests.delete(viewName);
+        }
       });
     this.viewDescriptionRequests.set(viewName, request);
     return request;
@@ -835,6 +951,9 @@ class TurnkeyLitApp extends LitElement {
         .build();
       this.connection.on("pullNowWeGotNews", () => {
         void this.poll(this.routeGeneration);
+      });
+      this.connection.on("invalidateMetadata", () => {
+        this.invalidateMetadata();
       });
       this.connection.onreconnected(() => {
         this.updateModelStylesheet();
@@ -865,12 +984,63 @@ class TurnkeyLitApp extends LitElement {
     }
   }
 
+  private invalidateMetadata(): void {
+    const version = ++this.metadataVersion;
+    this.viewDescriptions.clear();
+    this.viewDescriptionRequests.clear();
+    for (const [key, entry] of this.cachedViewSessions) {
+      if (entry.session.viewState) {
+        this.streamRefreshVersions.set(entry.session.viewState, version);
+      }
+      this.cachedViewSessions.set(key, {
+        ...entry,
+        session: { ...entry.session, viewDescription: undefined }
+      });
+    }
+    const parent = this.activeModal?.parent;
+    if (parent?.viewState) {
+      this.streamRefreshVersions.set(parent.viewState, version);
+      void this.refreshViewDescription(parent.route.viewName, parent.viewState, parent);
+    }
+    const state = this.viewState;
+    if (state) {
+      this.streamRefreshVersions.set(state, version);
+      void this.refreshViewDescription(this.route.viewName, state);
+      if (state.vmId) {
+        void this.poll(this.routeGeneration);
+      }
+    }
+    this.globalMenuLoad = this.loadGlobalMenu();
+    this.updateModelStylesheet();
+  }
+
+  private async refreshViewDescription(
+    viewName: string,
+    state: ViewState,
+    parent?: ViewSessionSnapshot
+  ): Promise<void> {
+    try {
+      const description = await this.getViewDescription(viewName);
+      if (parent && this.activeModal?.parent === parent) {
+        parent.viewDescription = description;
+        this.requestUpdate();
+      } else if (this.viewState === state && this.route.viewName === viewName) {
+        this.viewDescription = description;
+      }
+    } catch (error) {
+      this.showError(error);
+    }
+  }
+
   private modelStylesheetUrl(): string {
     const stylesheetUrl = new URL("StylesInModelCss", document.baseURI);
     stylesheetUrl.searchParams.set(
       "unique",
       this.connection?.connectionId ?? "session"
     );
+    if (this.metadataVersion > 0) {
+      stylesheetUrl.searchParams.set("metadataVersion", String(this.metadataVersion));
+    }
     return stylesheetUrl.toString();
   }
 
@@ -947,15 +1117,40 @@ class TurnkeyLitApp extends LitElement {
     this.pollTimer = undefined;
     const controller = new AbortController();
     this.pollController = controller;
+    const refreshVersion = this.streamRefreshVersions.get(state);
+    if (refreshVersion !== undefined) {
+      this.rememberRefreshPendingValues(state);
+    }
 
     try {
       const clientId = this.connection?.connectionId ?? "";
-      const commands = await this.transport.pollView(state.vmId, state.cursor, clientId, controller.signal);
-      if (generation !== this.routeGeneration) {
+      const commands = await this.transport.pollView(state.vmId, refreshVersion === undefined ? state.cursor : 0, clientId, controller.signal);
+      if (generation !== this.routeGeneration || state !== this.viewState) {
         return;
       }
-      // Data is applied first and side commands are isolated, so one bad AppInfo/action cannot block the view data.
-      state.applyServerCommands(commands);
+      if (refreshVersion !== undefined) {
+        this.rememberRefreshPendingValues(state);
+        state.applyServerCommands(commands, true);
+        this.viewActions = [];
+        this.dataErrors = new Map([...this.dataErrors].filter(([key]) => !key.startsWith(`${state.vmId}:`)));
+        if (this.streamRefreshVersions.get(state) === refreshVersion) {
+          this.streamRefreshVersions.delete(state);
+        }
+      } else {
+        state.applyServerCommands(commands);
+      }
+      const pendingValues = this.refreshPendingValues.get(state);
+      if (pendingValues) {
+        for (const [key, pending] of pendingValues) {
+          if (state.getObject(pending.vmClassId)) {
+            state.setAttributeLocally(pending.vmClassId, pending.attribute, pending.value);
+            pendingValues.delete(key);
+          }
+        }
+        if (pendingValues.size === 0) {
+          this.refreshPendingValues.delete(state);
+        }
+      }
       // Data, or an AppInfo reporting an idle server (long callback, nothing queued), means the action has settled.
       const settled = commands.some(command => {
         if (command.CType !== "ServerUpdateCommand_AppInfo") {
@@ -1044,6 +1239,19 @@ class TurnkeyLitApp extends LitElement {
         this.reportError(error instanceof Error ? error.message : String(error));
         this.pollTimer = window.setTimeout(() => void this.poll(generation), 5000);
       }
+    }
+  }
+
+  private rememberRefreshPendingValues(state: ViewState): void {
+    const values = this.refreshPendingValues.get(state) ?? new Map();
+    for (const [key, command] of this.pendingUpdates) {
+      const value = state.getObject(command.VMClassId)?.attributes[command.Attribute];
+      if (value !== undefined && isVmValue(value)) {
+        values.set(key, { vmClassId: command.VMClassId, attribute: command.Attribute, value });
+      }
+    }
+    if (values.size > 0) {
+      this.refreshPendingValues.set(state, values);
     }
   }
 
@@ -1509,6 +1717,9 @@ class TurnkeyLitApp extends LitElement {
       this.statusMessage = `Opening ${action.View}…`;
       this.stateUnsubscribe = this.viewState.subscribe(() => this.requestUpdate());
       this.activeModal = { action, actionContextId, parent, modalVMId, popupPosition };
+      if (parent.viewState && this.streamRefreshVersions.has(parent.viewState)) {
+        void this.refreshViewDescription(parent.route.viewName, parent.viewState, parent);
+      }
       await this.updateComplete;
       await this.connectSignalR(generation);
       await this.poll(generation);
@@ -1560,6 +1771,10 @@ class TurnkeyLitApp extends LitElement {
       this.pollTimer = undefined;
       this.stateUnsubscribe?.();
       this.restoreViewSession(modal.parent);
+      if (this.viewState && this.viewDescription !== this.viewDescriptions.get(this.route.viewName)) {
+        this.viewDescription = undefined;
+        void this.refreshViewDescription(this.route.viewName, this.viewState);
+      }
       this.parentScrollRestoreOnce = true;
       await this.poll(generation);
     } catch (error) {
@@ -3525,12 +3740,18 @@ class TurnkeyLitApp extends LitElement {
   }
 
   private async loadGlobalMenu(): Promise<void> {
+    const version = this.metadataVersion;
     try {
       const xml = await this.transport.getGlobalActionsMeta();
+      if (version !== this.metadataVersion) {
+        return;
+      }
       this.globalMenu = parseGlobalMenu(xml);
       this.requestUpdate();
     } catch (error) {
-      this.showError(error);
+      if (version === this.metadataVersion) {
+        this.showError(error);
+      }
     }
   }
 
