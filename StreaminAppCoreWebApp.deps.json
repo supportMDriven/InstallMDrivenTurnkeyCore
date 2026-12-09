@@ -1940,8 +1940,8 @@
       "Azure.Core/1.51.0": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
-          "System.ClientModel": "1.14.0",
-          "System.Memory.Data": "10.0.3"
+          "System.ClientModel": "1.17.0",
+          "System.Memory.Data": "10.0.10"
         },
         "compile": {
           "lib/net10.0/Azure.Core.dll": {}
@@ -2381,7 +2381,7 @@
       },
       "OpenAI/2.1.0": {
         "dependencies": {
-          "System.ClientModel": "1.14.0"
+          "System.ClientModel": "1.17.0"
         },
         "compile": {
           "lib/net6.0/OpenAI.dll": {}
@@ -2399,9 +2399,9 @@
       "SkiaSharp.NativeAssets.Linux/3.119.0": {},
       "SkiaSharp.NativeAssets.macOS/3.119.0": {},
       "SkiaSharp.NativeAssets.Win32/3.119.0": {},
-      "System.ClientModel/1.14.0": {
+      "System.ClientModel/1.17.0": {
         "dependencies": {
-          "System.Memory.Data": "10.0.3"
+          "System.Memory.Data": "10.0.10"
         },
         "compile": {
           "lib/net10.0/System.ClientModel.dll": {}
@@ -2474,7 +2474,7 @@
           "lib/net9.0/System.IdentityModel.Tokens.Jwt.dll": {}
         }
       },
-      "System.Memory.Data/10.0.3": {
+      "System.Memory.Data/10.0.10": {
         "compile": {
           "lib/net10.0/System.Memory.Data.dll": {}
         }
@@ -2579,7 +2579,7 @@
           "MDriven.Handles.netStandard": "1.0.0",
           "MDriven.Interfaces.netStandard": "1.0.0",
           "MDriven.LinqExtender.netStandard": "1.0.0",
-          "System.ClientModel": "1.14.0",
+          "System.ClientModel": "1.17.0",
           "System.Resources.Extensions": "10.0.15"
         },
         "compile": {
@@ -2593,7 +2593,7 @@
           "MDriven.Handles.netStandard": "1.0.0",
           "MDriven.Interfaces.netStandard": "1.0.0",
           "MDriven.LinqExtender.netStandard": "1.0.0",
-          "System.ClientModel": "1.14.0"
+          "System.ClientModel": "1.17.0"
         },
         "compile": {
           "Eco.Modlr.ExtendedModelLayer.netstandard.dll": {}
@@ -2677,7 +2677,7 @@
           "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
           "Microsoft.Data.SqlClient": "5.2.2",
           "Newtonsoft.Json": "13.0.4",
-          "System.ClientModel": "1.14.0",
+          "System.ClientModel": "1.17.0",
           "System.ValueTuple": "4.6.2"
         },
         "compile": {
@@ -4484,8 +4484,8 @@
       "Azure.Core/1.51.0": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
-          "System.ClientModel": "1.14.0",
-          "System.Memory.Data": "10.0.3"
+          "System.ClientModel": "1.17.0",
+          "System.Memory.Data": "10.0.10"
         },
         "runtime": {
           "lib/net10.0/Azure.Core.dll": {
@@ -5401,7 +5401,7 @@
       },
       "OpenAI/2.1.0": {
         "dependencies": {
-          "System.ClientModel": "1.14.0"
+          "System.ClientModel": "1.17.0"
         },
         "runtime": {
           "lib/net6.0/OpenAI.dll": {
@@ -5432,14 +5432,14 @@
           }
         }
       },
-      "System.ClientModel/1.14.0": {
+      "System.ClientModel/1.17.0": {
         "dependencies": {
-          "System.Memory.Data": "10.0.3"
+          "System.Memory.Data": "10.0.10"
         },
         "runtime": {
           "lib/net10.0/System.ClientModel.dll": {
-            "assemblyVersion": "1.14.0.0",
-            "fileVersion": "1.1400.26.30307",
+            "assemblyVersion": "1.17.0.0",
+            "fileVersion": "1.1700.26.55411",
             "localPath": "System.ClientModel.dll"
           }
         }
@@ -5543,11 +5543,11 @@
           }
         }
       },
-      "System.Memory.Data/10.0.3": {
+      "System.Memory.Data/10.0.10": {
         "runtime": {
           "lib/net10.0/System.Memory.Data.dll": {
-            "assemblyVersion": "10.0.0.3",
-            "fileVersion": "10.0.326.7603",
+            "assemblyVersion": "10.0.0.10",
+            "fileVersion": "10.0.1026.32716",
             "localPath": "System.Memory.Data.dll"
           }
         }
@@ -5756,13 +5756,13 @@
           "MDriven.Handles.netStandard": "1.0.0",
           "MDriven.Interfaces.netStandard": "1.0.0",
           "MDriven.LinqExtender.netStandard": "1.0.0",
-          "System.ClientModel": "1.14.0",
+          "System.ClientModel": "1.17.0",
           "System.Resources.Extensions": "10.0.15"
         },
         "runtime": {
           "Eco.ModelLayer.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5773,12 +5773,12 @@
           "MDriven.Handles.netStandard": "1.0.0",
           "MDriven.Interfaces.netStandard": "1.0.0",
           "MDriven.LinqExtender.netStandard": "1.0.0",
-          "System.ClientModel": "1.14.0"
+          "System.ClientModel": "1.17.0"
         },
         "runtime": {
           "Eco.Modlr.ExtendedModelLayer.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5795,7 +5795,7 @@
         "runtime": {
           "Eco.Modlr.ModelEditor.NoUI.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5824,8 +5824,8 @@
         },
         "runtime": {
           "MDriven.ASPNETIdentity.core.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5851,8 +5851,8 @@
         },
         "runtime": {
           "MDriven.Handles.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5864,8 +5864,8 @@
         },
         "runtime": {
           "MDriven.Interfaces.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5878,13 +5878,13 @@
           "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
           "Microsoft.Data.SqlClient": "5.2.2",
           "Newtonsoft.Json": "13.0.4",
-          "System.ClientModel": "1.14.0",
+          "System.ClientModel": "1.17.0",
           "System.ValueTuple": "4.6.2"
         },
         "runtime": {
           "MDriven.LinqExtender.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5899,8 +5899,8 @@
         },
         "runtime": {
           "MDriven.MVC.Core.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5915,8 +5915,8 @@
         },
         "runtime": {
           "MDriven.Net.Http.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5929,16 +5929,16 @@
         },
         "runtime": {
           "MDriven.Persistence.NetStandard.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
       "MDriven.SharedInterfaces.WebAssembly/1.0.0": {
         "runtime": {
           "MDriven.SharedInterfaces.WebAssembly.dll": {
-            "assemblyVersion": "7.2.0.17759",
-            "fileVersion": "7.2.0.17759"
+            "assemblyVersion": "7.2.0.17764",
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5951,7 +5951,7 @@
         "runtime": {
           "MDriven.Turnkey.ClientCSharp.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5966,7 +5966,7 @@
         "runtime": {
           "MDrivenTurnkeyBlazorApp.Client.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -5982,7 +5982,7 @@
         "runtime": {
           "Modlr.Plugins.core.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17759"
+            "fileVersion": "7.2.0.17764"
           }
         }
       },
@@ -6460,12 +6460,12 @@
       "path": "skiasharp.nativeassets.win32/3.119.0",
       "hashPath": "skiasharp.nativeassets.win32.3.119.0.nupkg.sha512"
     },
-    "System.ClientModel/1.14.0": {
+    "System.ClientModel/1.17.0": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-yhIJHDW3Hh5kcvhHv3ww1T8qvya06Nlwo/SR/rke4/fHXtyKiqQV/9b/VDhnVI7QUcMnpfvh4pIEFhNsTDLeKQ==",
-      "path": "system.clientmodel/1.14.0",
-      "hashPath": "system.clientmodel.1.14.0.nupkg.sha512"
+      "sha512": "sha512-Qosgq/NjCWa8PgZpPfglyR0D/7NvznGWVrIkKV+bAni/dq/GqiRA2/n3+p5y7Mtk7VXb6SABsc7TEAiJIROr4w==",
+      "path": "system.clientmodel/1.17.0",
+      "hashPath": "system.clientmodel.1.17.0.nupkg.sha512"
     },
     "System.Composition/1.0.31": {
       "type": "package",
@@ -6530,12 +6530,12 @@
       "path": "system.identitymodel.tokens.jwt/8.14.0",
       "hashPath": "system.identitymodel.tokens.jwt.8.14.0.nupkg.sha512"
     },
-    "System.Memory.Data/10.0.3": {
+    "System.Memory.Data/10.0.10": {
       "type": "package",
       "serviceable": true,
-      "sha512": "sha512-MaGhRfGunmrj/nHjtsi9XkhlYJ/ERGWrbA+BiSKNtGnAjc9XlG5EhAvak6VRcX5LYzPF6pBO8nJ613dTgzabig==",
-      "path": "system.memory.data/10.0.3",
-      "hashPath": "system.memory.data.10.0.3.nupkg.sha512"
+      "sha512": "sha512-roR+5AeOpflUxJQlqSfsZs/Bvi1uw4KBuTkIgF1e8l0RdalG4AUn84+sjJLclEfOV85gAjc8+Pp540qjDE5UIg==",
+      "path": "system.memory.data/10.0.10",
+      "hashPath": "system.memory.data.10.0.10.nupkg.sha512"
     },
     "System.Resources.Extensions/10.0.15": {
       "type": "package",
