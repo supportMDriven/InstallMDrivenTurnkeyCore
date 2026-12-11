@@ -46,15 +46,15 @@
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
           "Eco.Web.Providers.Model.netstandard": "1.0.0",
-          "MDriven.ASPNETIdentity.core": "1.0.0",
-          "MDriven.Components.WebAssembly": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
-          "MDriven.Turnkey.ClientCSharp": "1.0.0",
+          "MDriven.ASPNETIdentity.core": "7.2.0.17768",
+          "MDriven.Components.WebAssembly": "7.2.0.17768",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
+          "MDriven.Turnkey.ClientCSharp": "7.2.0.17768",
           "MDrivenTurnkeyBlazorApp.Client": "1.0.0",
           "Microsoft.AspNetCore.App.Internal.Assets": "10.0.15",
           "Microsoft.AspNetCore.Authentication.Facebook": "8.0.20",
@@ -2549,11 +2549,11 @@
           "AppCompleteGeneric.Model.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
           "Eco.Web.Providers.Model.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
-          "MDriven.Persistence.NetStandard": "1.0.0"
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
+          "MDriven.Persistence.NetStandard": "7.2.0.17768"
         },
         "compile": {
           "AppCompleteGeneric.EcoSpace.netstandard.dll": {}
@@ -2563,10 +2563,10 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "System.ServiceModel.Primitives": "8.1.2"
         },
         "compile": {
@@ -2576,9 +2576,9 @@
       "Eco.ModelLayer.netstandard/1.0.0": {
         "dependencies": {
           "Azure.Core": "1.51.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.ClientModel": "1.17.0",
           "System.Resources.Extensions": "10.0.15"
         },
@@ -2590,9 +2590,9 @@
         "dependencies": {
           "Azure.Core": "1.51.0",
           "Eco.ModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.ClientModel": "1.17.0"
         },
         "compile": {
@@ -2603,10 +2603,10 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "Modlr.Plugins.core": "1.0.0"
         },
         "compile": {
@@ -2615,19 +2615,19 @@
       },
       "Eco.Web.Providers.Model.netstandard/1.0.0": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0"
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768"
         },
         "compile": {
           "Eco.Web.Providers.Model.netstandard.dll": {}
         }
       },
-      "MDriven.ASPNETIdentity.core/1.0.0": {
+      "MDriven.ASPNETIdentity.core/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
           "Microsoft.AspNetCore.Owin": "8.0.20",
           "Microsoft.IdentityModel.Tokens": "8.14.0",
           "Microsoft.IdentityModel.Tokens.Saml": "8.14.0",
@@ -2637,9 +2637,9 @@
           "MDriven.ASPNETIdentity.core.dll": {}
         }
       },
-      "MDriven.Components.WebAssembly/1.0.0": {
+      "MDriven.Components.WebAssembly/7.2.0.17768": {
         "dependencies": {
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.QuickGrid": "10.0.15",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15"
         },
@@ -2647,9 +2647,9 @@
           "MDriven.Components.WebAssembly.dll": {}
         }
       },
-      "MDriven.Handles.netStandard/1.0.0": {
+      "MDriven.Handles.netStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Interfaces.netStandard": "1.0.0",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "System.Security.Permissions": "8.0.0",
           "System.ValueTuple": "4.6.2"
@@ -2658,7 +2658,7 @@
           "MDriven.Handles.netStandard.dll": {}
         }
       },
-      "MDriven.Interfaces.netStandard/1.0.0": {
+      "MDriven.Interfaces.netStandard/7.2.0.17768": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "Microsoft.IO.RecyclableMemoryStream": "2.3.2",
@@ -2668,13 +2668,13 @@
           "MDriven.Interfaces.netStandard.dll": {}
         }
       },
-      "MDriven.LinqExtender.netStandard/1.0.0": {
+      "MDriven.LinqExtender.netStandard/7.2.0.17768": {
         "dependencies": {
           "Azure.Core": "1.51.0",
           "Azure.Identity": "1.17.1",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.Data.SqlClient": "5.2.2",
           "Newtonsoft.Json": "13.0.4",
           "System.ClientModel": "1.17.0",
@@ -2684,24 +2684,24 @@
           "MDriven.LinqExtender.netStandard.dll": {}
         }
       },
-      "MDriven.MVC.Core/1.0.0": {
+      "MDriven.MVC.Core/7.2.0.17768": {
         "dependencies": {
           "HtmlTags": "8.1.1",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "Microsoft.Extensions.FileProviders.Embedded": "3.1.10"
         },
         "compile": {
           "MDriven.MVC.Core.dll": {}
         }
       },
-      "MDriven.Net.Http.netStandard/1.0.0": {
+      "MDriven.Net.Http.netStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15",
           "Microsoft.AspNetCore.SignalR.Client.Core": "10.0.15",
           "Microsoft.IO.RecyclableMemoryStream": "2.3.2"
@@ -2710,10 +2710,10 @@
           "MDriven.Net.Http.netStandard.dll": {}
         }
       },
-      "MDriven.Persistence.NetStandard/1.0.0": {
+      "MDriven.Persistence.NetStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "System.ValueTuple": "4.6.2"
         },
@@ -2721,14 +2721,14 @@
           "MDriven.Persistence.NetStandard.dll": {}
         }
       },
-      "MDriven.SharedInterfaces.WebAssembly/1.0.0": {
+      "MDriven.SharedInterfaces.WebAssembly/7.2.0.17768": {
         "compile": {
           "MDriven.SharedInterfaces.WebAssembly.dll": {}
         }
       },
-      "MDriven.Turnkey.ClientCSharp/1.0.0": {
+      "MDriven.Turnkey.ClientCSharp/7.2.0.17768": {
         "dependencies": {
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15"
         },
@@ -2738,9 +2738,9 @@
       },
       "MDrivenTurnkeyBlazorApp.Client/1.0.0": {
         "dependencies": {
-          "MDriven.Components.WebAssembly": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
-          "MDriven.Turnkey.ClientCSharp": "1.0.0",
+          "MDriven.Components.WebAssembly": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
+          "MDriven.Turnkey.ClientCSharp": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.QuickGrid": "10.0.15",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15"
         },
@@ -2752,9 +2752,9 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.Resources.Extensions": "10.0.15"
         },
         "compile": {
@@ -2769,11 +2769,11 @@
           "Ben.Demystifier": "0.4.1",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
-          "MDriven.ASPNETIdentity.core": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
+          "MDriven.ASPNETIdentity.core": "7.2.0.17768",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15",
           "SkiaSharp": "3.119.0",
           "SkiaSharp.NativeAssets.Linux": "3.119.0",
@@ -2802,15 +2802,15 @@
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
           "Eco.Web.Providers.Model.netstandard": "1.0.0",
-          "MDriven.ASPNETIdentity.core": "1.0.0",
-          "MDriven.Components.WebAssembly": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
-          "MDriven.Turnkey.ClientCSharp": "1.0.0",
+          "MDriven.ASPNETIdentity.core": "7.2.0.17768",
+          "MDriven.Components.WebAssembly": "7.2.0.17768",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
+          "MDriven.Turnkey.ClientCSharp": "7.2.0.17768",
           "MDrivenTurnkeyBlazorApp.Client": "1.0.0",
           "Microsoft.AspNetCore.App.Internal.Assets": "10.0.15",
           "Microsoft.AspNetCore.Authentication.Facebook": "8.0.20",
@@ -5720,11 +5720,11 @@
           "AppCompleteGeneric.Model.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
           "Eco.Web.Providers.Model.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
-          "MDriven.Persistence.NetStandard": "1.0.0"
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
+          "MDriven.Persistence.NetStandard": "7.2.0.17768"
         },
         "runtime": {
           "AppCompleteGeneric.EcoSpace.netstandard.dll": {
@@ -5737,10 +5737,10 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "System.ServiceModel.Primitives": "8.1.2"
         },
         "runtime": {
@@ -5753,16 +5753,16 @@
       "Eco.ModelLayer.netstandard/1.0.0": {
         "dependencies": {
           "Azure.Core": "1.51.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.ClientModel": "1.17.0",
           "System.Resources.Extensions": "10.0.15"
         },
         "runtime": {
           "Eco.ModelLayer.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
@@ -5770,15 +5770,15 @@
         "dependencies": {
           "Azure.Core": "1.51.0",
           "Eco.ModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.ClientModel": "1.17.0"
         },
         "runtime": {
           "Eco.Modlr.ExtendedModelLayer.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
@@ -5786,23 +5786,23 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "Modlr.Plugins.core": "1.0.0"
         },
         "runtime": {
           "Eco.Modlr.ModelEditor.NoUI.netstandard.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
       "Eco.Web.Providers.Model.netstandard/1.0.0": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0"
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768"
         },
         "runtime": {
           "Eco.Web.Providers.Model.netstandard.dll": {
@@ -5811,12 +5811,12 @@
           }
         }
       },
-      "MDriven.ASPNETIdentity.core/1.0.0": {
+      "MDriven.ASPNETIdentity.core/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
           "Microsoft.AspNetCore.Owin": "8.0.20",
           "Microsoft.IdentityModel.Tokens": "8.14.0",
           "Microsoft.IdentityModel.Tokens.Saml": "8.14.0",
@@ -5824,39 +5824,39 @@
         },
         "runtime": {
           "MDriven.ASPNETIdentity.core.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Components.WebAssembly/1.0.0": {
+      "MDriven.Components.WebAssembly/7.2.0.17768": {
         "dependencies": {
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.QuickGrid": "10.0.15",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15"
         },
         "runtime": {
           "MDriven.Components.WebAssembly.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Handles.netStandard/1.0.0": {
+      "MDriven.Handles.netStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Interfaces.netStandard": "1.0.0",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "System.Security.Permissions": "8.0.0",
           "System.ValueTuple": "4.6.2"
         },
         "runtime": {
           "MDriven.Handles.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Interfaces.netStandard/1.0.0": {
+      "MDriven.Interfaces.netStandard/7.2.0.17768": {
         "dependencies": {
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "Microsoft.IO.RecyclableMemoryStream": "2.3.2",
@@ -5864,18 +5864,18 @@
         },
         "runtime": {
           "MDriven.Interfaces.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.LinqExtender.netStandard/1.0.0": {
+      "MDriven.LinqExtender.netStandard/7.2.0.17768": {
         "dependencies": {
           "Azure.Core": "1.51.0",
           "Azure.Identity": "1.17.1",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.Data.SqlClient": "5.2.2",
           "Newtonsoft.Json": "13.0.4",
           "System.ClientModel": "1.17.0",
@@ -5883,90 +5883,90 @@
         },
         "runtime": {
           "MDriven.LinqExtender.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.MVC.Core/1.0.0": {
+      "MDriven.MVC.Core/7.2.0.17768": {
         "dependencies": {
           "HtmlTags": "8.1.1",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.Net.Http.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.Net.Http.netStandard": "7.2.0.17768",
           "Microsoft.Extensions.FileProviders.Embedded": "3.1.10"
         },
         "runtime": {
           "MDriven.MVC.Core.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Net.Http.netStandard/1.0.0": {
+      "MDriven.Net.Http.netStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15",
           "Microsoft.AspNetCore.SignalR.Client.Core": "10.0.15",
           "Microsoft.IO.RecyclableMemoryStream": "2.3.2"
         },
         "runtime": {
           "MDriven.Net.Http.netStandard.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Persistence.NetStandard/1.0.0": {
+      "MDriven.Persistence.NetStandard/7.2.0.17768": {
         "dependencies": {
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
           "Microsoft.Bcl.AsyncInterfaces": "10.0.15",
           "System.ValueTuple": "4.6.2"
         },
         "runtime": {
           "MDriven.Persistence.NetStandard.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.SharedInterfaces.WebAssembly/1.0.0": {
+      "MDriven.SharedInterfaces.WebAssembly/7.2.0.17768": {
         "runtime": {
           "MDriven.SharedInterfaces.WebAssembly.dll": {
-            "assemblyVersion": "7.2.0.17764",
-            "fileVersion": "7.2.0.17764"
+            "assemblyVersion": "7.2.0.17768",
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
-      "MDriven.Turnkey.ClientCSharp/1.0.0": {
+      "MDriven.Turnkey.ClientCSharp/7.2.0.17768": {
         "dependencies": {
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15"
         },
         "runtime": {
           "MDriven.Turnkey.ClientCSharp.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
       "MDrivenTurnkeyBlazorApp.Client/1.0.0": {
         "dependencies": {
-          "MDriven.Components.WebAssembly": "1.0.0",
-          "MDriven.SharedInterfaces.WebAssembly": "1.0.0",
-          "MDriven.Turnkey.ClientCSharp": "1.0.0",
+          "MDriven.Components.WebAssembly": "7.2.0.17768",
+          "MDriven.SharedInterfaces.WebAssembly": "7.2.0.17768",
+          "MDriven.Turnkey.ClientCSharp": "7.2.0.17768",
           "Microsoft.AspNetCore.Components.QuickGrid": "10.0.15",
           "Microsoft.AspNetCore.Components.WebAssembly": "10.0.15"
         },
         "runtime": {
           "MDrivenTurnkeyBlazorApp.Client.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
@@ -5974,15 +5974,15 @@
         "dependencies": {
           "Eco.ModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
           "System.Resources.Extensions": "10.0.15"
         },
         "runtime": {
           "Modlr.Plugins.core.dll": {
             "assemblyVersion": "7.2.0.0",
-            "fileVersion": "7.2.0.17764"
+            "fileVersion": "7.2.0.17768"
           }
         }
       },
@@ -5994,11 +5994,11 @@
           "Ben.Demystifier": "0.4.1",
           "Eco.Modlr.ExtendedModelLayer.netstandard": "1.0.0",
           "Eco.Modlr.ModelEditor.NoUI.netstandard": "1.0.0",
-          "MDriven.ASPNETIdentity.core": "1.0.0",
-          "MDriven.Handles.netStandard": "1.0.0",
-          "MDriven.Interfaces.netStandard": "1.0.0",
-          "MDriven.LinqExtender.netStandard": "1.0.0",
-          "MDriven.MVC.Core": "1.0.0",
+          "MDriven.ASPNETIdentity.core": "7.2.0.17768",
+          "MDriven.Handles.netStandard": "7.2.0.17768",
+          "MDriven.Interfaces.netStandard": "7.2.0.17768",
+          "MDriven.LinqExtender.netStandard": "7.2.0.17768",
+          "MDriven.MVC.Core": "7.2.0.17768",
           "Microsoft.AspNetCore.SignalR.Client": "10.0.15",
           "SkiaSharp": "3.119.0",
           "SkiaSharp.NativeAssets.Linux": "3.119.0",
@@ -6630,52 +6630,52 @@
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.ASPNETIdentity.core/1.0.0": {
+    "MDriven.ASPNETIdentity.core/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Components.WebAssembly/1.0.0": {
+    "MDriven.Components.WebAssembly/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Handles.netStandard/1.0.0": {
+    "MDriven.Handles.netStandard/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Interfaces.netStandard/1.0.0": {
+    "MDriven.Interfaces.netStandard/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.LinqExtender.netStandard/1.0.0": {
+    "MDriven.LinqExtender.netStandard/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.MVC.Core/1.0.0": {
+    "MDriven.MVC.Core/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Net.Http.netStandard/1.0.0": {
+    "MDriven.Net.Http.netStandard/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Persistence.NetStandard/1.0.0": {
+    "MDriven.Persistence.NetStandard/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.SharedInterfaces.WebAssembly/1.0.0": {
+    "MDriven.SharedInterfaces.WebAssembly/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
     },
-    "MDriven.Turnkey.ClientCSharp/1.0.0": {
+    "MDriven.Turnkey.ClientCSharp/7.2.0.17768": {
       "type": "project",
       "serviceable": false,
       "sha512": ""
