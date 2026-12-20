@@ -12,7 +12,8 @@ export const leftSideMenuStyles = css`
     .view-workspace .left-actions[hidden] { display: none; }
   }
   @media (max-width: 760px) {
-    .view-workspace .left-actions:not([hidden]) { box-shadow: 0 0.75rem 2rem #0003; box-sizing: border-box; left: 0.75rem; max-height: calc(100vh - 1.5rem); overflow: auto; position: fixed; top: 0.75rem; width: min(18rem, calc(100vw - 1.5rem)); z-index: 20; }
+    .view-workspace.actions-open > .view-content { position: relative; z-index: 0; }
+    .view-workspace .left-actions:not([hidden]) { box-shadow: 0 0.75rem 2rem #0003; box-sizing: border-box; left: 0.75rem; max-height: calc(100% - 1.5rem); overflow: auto; position: absolute; top: 0.75rem; width: min(18rem, calc(100vw - 1.5rem)); z-index: 20; }
   }
 `;
 
