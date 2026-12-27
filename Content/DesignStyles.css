@@ -5,7 +5,7 @@
   position: absolute;
   display: block;
   border-radius: 8px;
-  z-index: 110;
+  z-index: 49; 
 }
 
   .rebelComponent:hover {
@@ -170,3 +170,36 @@
 }
 
 /*Deep hierarchy, and listview rows*/
+
+/* unused controls in LIT view override*/
+
+.floating-box {
+  position: fixed; /* Keeps it from scrolling with the page */
+  bottom: 20px; /* Distance from the bottom edge */
+  left: 20px; /* Distance from the left edge */
+  max-width: 300px; /* Never wider than 300px */
+  width: calc(100% - 40px); /* Shrinks smoothly on very small screens */
+  background-color: #fff9c4; /* Light yellow */
+  padding: 15px;
+  border: 1px solid #e6dc85;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 1000; /* Keeps it on top of other page content */
+  box-sizing: border-box;
+  /* Optional: makes inner divs stack cleanly */
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+  .floating-box .item {
+    position: static;
+    padding: 6px 8px;
+    background-color: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
+  }
+
+.controlNotInViewModel {
+  border: 4px dotted #ff1493; /* Thick bright pink dotted border */
+}
+

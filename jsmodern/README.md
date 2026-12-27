@@ -132,7 +132,7 @@ tagged values such as `3k_plus` and `10mp`.
 command decoder, and per-view state store. Associations and collections refer
 to view-model IDs rather than holding parent object links. The Lit shell
 fetches `GlobalActionsMeta2` once for its app-wide menu, then fetches the
-Blazor client's `ViewMetaBlazorClient` XML description per view. The menu and
+Lit client's `ViewMetaLITClient` XML description per view. The menu and
 its state survive hash-route changes. Active view sessions, including their
 view-model data and server message cursor, are cached by view name and root
 object ID for eight minutes; parsed view layouts are cached by view name.
@@ -142,12 +142,14 @@ metadata drive flexbox/grid layouts and
 basic text, numeric, date, picklist, and collection-table controls. Picklists
 send the selected item's external ID through the bound column's `_AsExternalId`
 companion, matching the existing Turnkey clients. The streamed current choice
-is reflected on its matching option, including null choices. Collection
+is reflected on its matching option, including null choices. Null or missing
+picklist item presentations display as empty strings, not object IDs. Collection
 rows can be selected (updating `vCurrent`) and expose actions from streamed
 Turnkey action commands through a row menu. Grids with row actions keep an
 action-button column visible whether the menu is open or closed; double-click executes the first
 enabled navigating row action in server sort order. Grid cells use column
 headers as their visible labels instead of repeating control labels per row.
+
 Grid headers sort the displayed rows locally, and their resize handles adjust
 column widths without changing the server-side collection order. Rows are
 rendered by VMClassId so edited rows retain a single stable DOM row while
@@ -181,6 +183,105 @@ visible behind it. They omit the OK/Cancel footer and close when the user
 clicks outside; that close is reported to Turnkey as accepted. The client also
 connects to the Turnkey SignalR hub and sends edited values back through
 `UpdateMany`.
+
+### Override layouts
+
+`ViewMetaLITClient` can set `LayoutMode="Override"` on `#viewmodelSection`
+or the enclosing `root`. Missing `LayoutMode` or `LayoutMode="Standard"`
+keeps the existing metadata layout; unknown modes report an error.
+Override responses must remain well-formed XML, with control attribute casing
+preserved and SVG elements in the `http://www.w3.org/2000/svg` namespace.
+
+In override mode the client preserves surrounding HTML/SVG, text and styles,
+while expanded `tk-*` metadata uses the existing bound control renderers,
+custom components and overrides. Generated `tk-component` wrappers are folded
+into their control rather than duplicated. The original root grid/flex classes
+and grid-unit minimum sizes are not applied. The server should omit obsolete
+placement styles from expanded wrappers.
+
+Placing containers retain their visibility/style bindings. List-view placing
+containers repeat their override child layout using the existing row bindings,
+selection and actions. Empty list views display no placeholder message.
+Grids retain their own column metadata and rendering.
+Unexpanded `data-control`/`data-list` placeholders are not resolved by the client.
+
+An ordinary HTML or SVG element can repeat for a collection in its current
+context:
+
+```html
+<section>
+  <article data-repeat="Details" class="detail ${CardClass}">
+    <h3>${Attribute1}</h3>
+    <p>${Attribute2}</p>
+    <div data-control="Details.Attribute3"></div>
+  </article>
+</section>
+```
+
+The element itself is the row template; nested `data-repeat` elements use each
+parent row's collections. Child value bindings and expanded controls use the
+current row. Repeats update in streamed collection order, preserve existing
+row elements by VMClassId, and render nothing for empty collections. Each
+collection and referenced column must be streamed. Missing collections on a
+null-object placeholder render empty; missing collections on real objects and
+non-collection values report an error. Use a bare column name, not an
+expression, and place the marker on an ordinary element rather than a control
+or placing container. Plain repeats do not add selection, row actions, sorting
+or grid behavior; use existing list/grid controls when those are needed.
+
+An override can provide its own button for a ViewModel button control:
+
+```html
+<button type="button" class="my-action" data-action="NewButton">
+  Get started
+</button>
+```
+
+`data-action` names the button's ViewModel column in the current context, not
+an arbitrary JavaScript expression. The server resolves its metadata and marks
+the control as placed; do not also place it with `data-control`. Inside nested
+repeats the client selects the relevant rows before executing the action.
+The existing button's visibility, enabled/read-only state, confirmation,
+pending-update handling and action execution remain in effect. The button's
+contents and styling belong to the override; it may contain value bindings.
+Unresolved, duplicated or non-button actions report an error. Only `<button>`
+elements are supported and they use `type="button"`.
+
+Override text and ordinary HTML/SVG attribute values support `${ColumnName}`:
+
+```html
+<section class="pink-card ${CardClass}" title="Count: ${SomeInt}">
+  <h2>${SomeString}</h2>
+  <div data-control="ViewOneThing_Copy.SomeDateTime"></div>
+</section>
+```
+
+Bindings resolve against the root object at page level and the current row
+inside list items (the innermost row for nested lists). Missing row columns
+never fall back to root/current-selection values. Null renders as an empty
+string; strings, numbers and booleans render as text, and dates as ISO strings.
+Columns must be included in the streamed ViewModel, even if they have no control.
+Missing columns render empty, including on Turnkey null-object placeholders
+(`$null$;ClassName`). Because an absent value can also mean a column was not
+streamed, the client logs a warning once per object class and column. Populated
+columns on null-object placeholders still render normally. Unsupported value
+types show a binding error in the layout.
+
+These are one-way value bindings, updated by the normal ViewState subscription,
+not JavaScript expressions or raw HTML injection. Mixed static/dynamic classes
+retain their static part, and updates preserve the existing elements and input
+editing state. URL attributes are validated after substitution as well.
+Use bare column names, not dotted paths, function calls or expressions.
+Bindings are not supported inside stylesheet text, `srcset`, or expanded
+control metadata; existing control bindings remain unchanged. Attribute values
+follow normal HTML string-attribute semantics, not Lit property/event/boolean
+binding syntax.
+
+Layout markup supports passive HTML and SVG elements, not scripts, embedded
+documents, event-handler attributes or arbitrary custom elements. Unsupported
+elements and unsafe link schemes report errors. Model-provided CSS is trusted
+like existing metadata styles: the server must validate generated CSS and scope
+it to the inner page, not the global shell.
 
 ### Refreshing metadata from the server
 

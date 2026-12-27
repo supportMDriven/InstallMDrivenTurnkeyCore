@@ -72,7 +72,7 @@ export class TurnkeyTransport {
 
   async getViewMeta(viewName: string, signal?: AbortSignal): Promise<string> {
     const query = new URLSearchParams({ view: viewName });
-    const response = await this.request(`../Turnkey/ViewMetaBlazorClient?${query.toString()}`, { signal, cache: "no-store" });
+    const response = await this.request(`../Turnkey/ViewMetaLITClient?${query.toString()}`, { signal, cache: "no-store" });
     return response.text();
   }
 

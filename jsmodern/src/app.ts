@@ -17,7 +17,9 @@ import {
 } from "../core";
 import { parseViewRoute, viewRouteHash, ViewRoute } from "./router";
 import { GlobalMenuDescription, GlobalMenuItem, parseGlobalMenu } from "./global-menu";
-import { parseViewDescription, ViewDescription, ViewMetaControl } from "./view-meta";
+import { parseViewDescription, ViewDescription, ViewLayoutNode, ViewMetaControl } from "./view-meta";
+import { OverrideActionBinding, renderOverrideLayout } from "./override-layout";
+import { OverrideBindingError, readOverrideColumn } from "./override-bindings";
 import { LitComponentContext } from "./components/control-context";
 import { formatNumber } from "./components/standard/formatting";
 import { appendOuterCSSGridClass } from "./components/standard/presentation";
@@ -261,7 +263,7 @@ class TurnkeyLitApp extends LitElement {
     .error { border-left: 0.25rem solid #b3261e; color: #8c1d18; }
     .notice { color: #52616b; }
     section.view-canvas { background: transparent; border-radius: 0; overflow: visible; }
-    section h2 { background: #edf1f4; font-size: 1rem; margin: 0; padding: 0.8rem 1rem; }
+    section h2:where(:not(.override-layout h2)) { background: #edf1f4; font-size: 1rem; margin: 0; padding: 0.8rem 1rem; }
     .view-canvas { gap: 1rem; min-width: 0; }
     .tk-input-field { padding-top: 0; }
     .view-canvas.CSSGridRendering { align-content: start; gap: 0; }
@@ -278,6 +280,7 @@ class TurnkeyLitApp extends LitElement {
     .view-canvas.FlexboxRendering .tk-placingcontainer.pcframe { overflow-y: auto; }
     .view-canvas.FlexboxRendering > .tk-placingcontainer > .tk-placingcontainer > .tk-placingcontainer.pcframe { flex-shrink: 0; overflow-y: visible; }
     .view-content > .view-canvas { box-sizing: border-box; }
+    .view-content > .view-canvas.override-layout { display: block; min-height: 100%; }
     .tk-list-view__row--current:has(> .tk-placingcontainer) { background: transparent; }
     .view-canvas.FlexboxRendering > .tk-placingcontainer:not(:has(.tk-data-table)) { flex: 0 0 auto; height: auto; max-height: none; }
     dialog.view-dialog .view-content, .popup-panel .view-content { overflow: visible; }
@@ -2166,7 +2169,8 @@ class TurnkeyLitApp extends LitElement {
   private renderListView(
     control: ViewMetaControl,
     wrapperClass: string,
-    wrapperStyle: string
+    wrapperStyle: string,
+    parentRow?: VmObject
   ): TemplateResult {
     const binding = this.findListViewBinding(control);
     if (!binding) {
@@ -2174,7 +2178,9 @@ class TurnkeyLitApp extends LitElement {
         List view "${control.wrapperClass}" has no collection binding metadata.
       </div>`;
     }
-    const owner = this.viewState?.getCurrentObject(binding.rootClassName);
+    const owner = parentRow?.className === binding.rootClassName
+      ? parentRow
+      : this.viewState?.getCurrentObject(binding.rootClassName);
     const collection = owner
       ? this.viewState?.getCollection(owner.vmClassId, binding.collectionName) ?? []
       : [];
@@ -2200,18 +2206,13 @@ class TurnkeyLitApp extends LitElement {
             binding.collectionName,
             true
           )}>
-          ${control.layoutChildren.map(child => this.renderMetaControl(
-            child,
-            item,
-            false,
-            owner
-              ? () => this.selectCollectionRow(item, owner.vmClassId, binding.collectionName)
-              : undefined,
+          ${this.renderControlChildren(
+            control, item, false,
+            owner ? () => this.selectCollectionRow(item, owner.vmClassId, binding.collectionName) : undefined,
             control.layoutChildren
-          ))}
+          )}
         </div>
       `)}
-      ${collection.length === 0 ? html`<p>No rows</p>` : nothing}
       ${this.renderGenericRowContextMenu()}
     </div>`;
   }
@@ -2759,7 +2760,8 @@ class TurnkeyLitApp extends LitElement {
     isGridCell = false,
     beforeAction?: () => void,
     recurseTemplate?: readonly ViewMetaControl[],
-    readOnlyDisplay = false
+    readOnlyDisplay = false,
+    renderCustomButton?: (context: LitComponentContext) => TemplateResult
   ): TemplateResult | typeof nothing {
     if (control.tagName === "tk-layout-container") {
       const ownerClassName = control.attributes.PlacingContainerOwnerVMClass;
@@ -2779,17 +2781,11 @@ class TurnkeyLitApp extends LitElement {
         typeof dynamicStyle === "string" ? dynamicStyle : ""
       );
       if (control.attributes.IsListView?.toLowerCase() === "true") {
-        return this.renderListView(control, wrapperClass, control.wrapperStyle);
+        return this.renderListView(control, wrapperClass, control.wrapperStyle, row);
       }
       return html`
         <div class=${wrapperClass} style=${control.wrapperStyle || nothing}>
-          ${control.layoutChildren.map(child => this.renderMetaControl(
-            child,
-            row,
-            isGridCell,
-            beforeAction,
-            recurseTemplate
-          ))}
+          ${this.renderControlChildren(control, row, isGridCell, beforeAction, recurseTemplate)}
         </div>
       `;
     }
@@ -3009,6 +3005,9 @@ class TurnkeyLitApp extends LitElement {
       },
       onError: error => this.showError(error)
     };
+    if (renderCustomButton && control.tagName === "tk-button") {
+      return renderCustomButton(context);
+    }
     const override = this.renderStandardOverride(control, context);
     if (override) {
       return override;
@@ -3407,9 +3406,81 @@ class TurnkeyLitApp extends LitElement {
     }
     return this.viewDescription
       ? html`<section id="viewmodelSection" vmname=${this.route.viewName} class="view-canvas ${this.viewDescription.rootClassName}">
-          ${this.viewDescription.controls.map(control => this.renderMetaControl(control))}
+          ${this.viewDescription.overrideLayout
+            ? this.renderOverrideNodes(this.viewDescription.overrideLayout)
+            : this.viewDescription.controls.map(control => this.renderMetaControl(control))}
         </section>`
       : html`<section><h2>${this.route.viewName}</h2><dl><dt>View metadata</dt><dd>Loading view description…</dd></dl></section>`;
+  }
+
+  private renderOverrideNodes(
+    nodes: readonly ViewLayoutNode[],
+    row?: VmObject,
+    isGridCell = false,
+    beforeAction?: () => void,
+    recurseTemplate?: readonly ViewMetaControl[],
+    svgRoot = false,
+    actionBinding?: OverrideActionBinding
+  ): TemplateResult {
+    const owner = row ?? this.viewState?.root;
+    return renderOverrideLayout(
+      nodes,
+      control => this.renderMetaControl(control, row, isGridCell, beforeAction, recurseTemplate),
+      column => readOverrideColumn(owner, column),
+      (column, template) => {
+        if (!owner || !Object.prototype.hasOwnProperty.call(owner.attributes, column)) {
+          if (owner?.id === NULL_EXTERNAL_ID) {
+            return nothing;
+          }
+          throw new OverrideBindingError(`Override list "${column}" is unavailable on ${owner?.vmClassId ?? "the current object"}.`);
+        }
+        if (!Array.isArray(owner.attributes[column])) {
+          throw new OverrideBindingError(`Override list "${column}" must be a collection on ${owner.vmClassId}.`);
+        }
+        const collection = this.viewState?.getCollection(owner.vmClassId, column);
+        if (!collection) {
+          throw new OverrideBindingError(`Override list "${column}" has no view state.`);
+        }
+        const root = template[0];
+        const templateIsSvg = root?.kind === "element" && root.svg;
+        return repeat(collection, item => item.vmClassId, item =>
+          this.renderOverrideNodes(template, item, isGridCell, () => {
+            beforeAction?.();
+            this.selectCollectionRow(item, owner.vmClassId, column);
+          }, recurseTemplate, templateIsSvg));
+      },
+      svgRoot,
+      (control, error, template) => {
+        if (!control || error) {
+          return html`<span class="status error" role="alert">${error ?? "Override action metadata is missing."}</span>`;
+        }
+        return this.renderMetaControl(control, row, isGridCell, beforeAction, recurseTemplate, false, context =>
+          this.renderOverrideNodes(template, row, isGridCell, beforeAction, recurseTemplate, false, {
+            disabled: !context.enabled || context.actionExecuting,
+            onClick: event => {
+              if (context.enabled && !context.actionExecuting
+                && event.currentTarget instanceof HTMLButtonElement && !event.currentTarget.disabled) {
+                void context.executeAction(control.attributes.AbstractAction || control.attributes.BindInfoColumn, event);
+              }
+            }
+          }));
+      },
+      actionBinding
+    );
+  }
+
+  private renderControlChildren(
+    control: ViewMetaControl,
+    row?: VmObject,
+    isGridCell = false,
+    beforeAction?: () => void,
+    recurseTemplate?: readonly ViewMetaControl[]
+  ): TemplateResult {
+    const render = (child: ViewMetaControl) =>
+      this.renderMetaControl(child, row, isGridCell, beforeAction, recurseTemplate);
+    return control.overrideLayout
+      ? this.renderOverrideNodes(control.overrideLayout, row, isGridCell, beforeAction, recurseTemplate)
+      : html`${control.layoutChildren.map(render)}`;
   }
 
   private renderStatusMessage(): TemplateResult {
